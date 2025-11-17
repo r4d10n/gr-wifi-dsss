@@ -24,6 +24,7 @@
 
 #include <wifi_dsss/api.h>
 #include <gnuradio/block.h>
+#include <memory>
 
 namespace gr {
   namespace wifi_dsss {
@@ -35,7 +36,7 @@ namespace gr {
     class WIFI_DSSS_API ppdu_prefixer : virtual public block
     {
     public:
-      typedef boost::shared_ptr<ppdu_prefixer> sptr;
+      typedef std::shared_ptr<ppdu_prefixer> sptr;
       static sptr make(int rate);
       virtual void update_rate(int rate)=0;
     };

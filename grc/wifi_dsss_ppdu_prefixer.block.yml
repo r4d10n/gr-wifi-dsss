@@ -1,0 +1,30 @@
+id: wifi_dsss_ppdu_prefixer
+label: ppdu_prefixer
+category: '[wifi_dsss]'
+
+parameters:
+-   id: rate
+    label: Rate
+    dtype: int
+    default: 0
+    options: [0, 1, 2, 3, 4, 5, 6]
+    option_labels: [Long-1Mbps, Long-2Mbps, Long-5.5Mbps, Long-11Mbps, Short-2Mbsp,
+        Short-5.5Mbps, Short-11Mbps]
+
+inputs:
+-   domain: message
+    id: psdu_in
+    label: psdu_in
+
+outputs:
+-   domain: message
+    id: ppdu_out
+    label: ppdu_out
+
+templates:
+    imports: import wifi_dsss
+    make: wifi_dsss.ppdu_prefixer(${rate})
+    callbacks:
+    - update_rate(${rate})
+
+file_format: 1

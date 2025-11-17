@@ -27,6 +27,8 @@
 #include <gnuradio/block_detail.h>
 #include <gnuradio/math.h>
 #include <cstring>
+#include <memory>
+#include <functional>
 
 namespace gr {
   namespace wifi_dsss {
@@ -68,7 +70,7 @@ namespace gr {
   			d_out_port(pmt::mp("ppdu_out"))
   		{
         message_port_register_in(d_in_port);
-  			set_msg_handler(d_in_port,boost::bind(&ppdu_prefixer_impl::psdu_in,this,_1));
+  			set_msg_handler(d_in_port, [this](pmt::pmt_t msg) { psdu_in(msg); });
   			message_port_register_out(d_out_port);
         update_rate(rate);
   		}

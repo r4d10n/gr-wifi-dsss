@@ -1,0 +1,25 @@
+id: wifi_dsss_ppdu_chip_mapper_bc
+label: ppdu_chip_mapper
+category: '[wifi_dsss]'
+
+parameters:
+-   id: lentag
+    label: Length Tag
+    dtype: string
+    default: '"psdu_len"'
+
+inputs:
+-   domain: stream
+    dtype: byte
+    label: in
+
+outputs:
+-   domain: stream
+    dtype: complex
+    label: out
+
+templates:
+    imports: import wifi_dsss
+    make: wifi_dsss.ppdu_chip_mapper_bc(${lentag})
+
+file_format: 1

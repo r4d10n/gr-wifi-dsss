@@ -20,17 +20,29 @@
  */
 
 /*
- * This class gathers together all the test cases for the gr-filter
+ * This class gathers together all the test cases for the gr-wifi_dsss
  * directory into a single test suite.  As you create new test cases,
  * add them here.
  */
 
 #include "qa_wifi_dsss.h"
+#include "qa_ppdu_prefixer.h"
+#include "qa_ppdu_chip_mapper_bc.h"
+#include "qa_chip_sync_c.h"
+#include "qa_integration.h"
 
 CppUnit::TestSuite *
 qa_wifi_dsss::suite()
 {
   CppUnit::TestSuite *s = new CppUnit::TestSuite("wifi_dsss");
+
+  // Add unit test suites
+  s->addTest(qa_ppdu_prefixer::suite());
+  s->addTest(qa_ppdu_chip_mapper_bc::suite());
+  s->addTest(qa_chip_sync_c::suite());
+
+  // Add integration test suite
+  s->addTest(qa_integration::suite());
 
   return s;
 }

@@ -24,6 +24,7 @@
 
 #include <wifi_dsss/api.h>
 #include <gnuradio/block.h>
+#include <memory>
 
 namespace gr {
   namespace wifi_dsss {
@@ -36,7 +37,7 @@ namespace gr {
     class WIFI_DSSS_API ppdu_chip_mapper_bc : virtual public gr::block
     {
      public:
-      typedef boost::shared_ptr<ppdu_chip_mapper_bc> sptr;
+      typedef std::shared_ptr<ppdu_chip_mapper_bc> sptr;
 
       /*!
        * \brief Return a shared_ptr to a new instance of wifi_dsss::ppdu_chip_mapper_bc.

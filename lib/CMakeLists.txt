@@ -22,8 +22,6 @@
 ########################################################################
 include(GrPlatform) #define LIB_SUFFIX
 
-include_directories(${Boost_INCLUDE_DIR} ${VOLK_INCLUDE_DIRS})
-link_directories(${Boost_LIBRARY_DIRS} ${VOLK_LIBRARY_DIRS})
 list(APPEND wifi_dsss_sources
     ppdu_prefixer.cc
     ppdu_chip_mapper_bc_impl.cc
@@ -37,7 +35,23 @@ if(NOT wifi_dsss_sources)
 endif(NOT wifi_dsss_sources)
 
 add_library(gnuradio-wifi_dsss SHARED ${wifi_dsss_sources})
-target_link_libraries(gnuradio-wifi_dsss ${Boost_LIBRARIES} ${GNURADIO_ALL_LIBRARIES} ${VOLK_LIBRARIES})
+
+target_include_directories(gnuradio-wifi_dsss
+    PUBLIC
+        $<BUILD_INTERFACE:${CMAKE_SOURCE_DIR}/include>
+        $<BUILD_INTERFACE:${CMAKE_BINARY_DIR}/include>
+        $<INSTALL_INTERFACE:include>
+    PRIVATE
+        ${CMAKE_SOURCE_DIR}/lib
+        ${CMAKE_BINARY_DIR}/lib
+)
+
+target_link_libraries(gnuradio-wifi_dsss
+    PUBLIC
+        gnuradio::gnuradio-runtime
+        Volk::volk
+)
+
 set_target_properties(gnuradio-wifi_dsss PROPERTIES DEFINE_SYMBOL "gnuradio_wifi_dsss_EXPORTS")
 
 if(APPLE)
@@ -57,21 +71,25 @@ GR_LIBRARY_FOO(gnuradio-wifi_dsss RUNTIME_COMPONENT "wifi_dsss_runtime" DEVEL_CO
 ########################################################################
 include(GrTest)
 
-include_directories(${CPPUNIT_INCLUDE_DIRS})
-
 list(APPEND test_wifi_dsss_sources
     ${CMAKE_CURRENT_SOURCE_DIR}/test_wifi_dsss.cc
     ${CMAKE_CURRENT_SOURCE_DIR}/qa_wifi_dsss.cc
+    ${CMAKE_CURRENT_SOURCE_DIR}/qa_ppdu_prefixer.cc
+    ${CMAKE_CURRENT_SOURCE_DIR}/qa_ppdu_chip_mapper_bc.cc
+    ${CMAKE_CURRENT_SOURCE_DIR}/qa_chip_sync_c.cc
+    ${CMAKE_CURRENT_SOURCE_DIR}/qa_integration.cc
 )
 
 add_executable(test-wifi_dsss ${test_wifi_dsss_sources})
 
-target_link_libraries(
-  test-wifi_dsss
-  ${GNURADIO_RUNTIME_LIBRARIES}
-  ${Boost_LIBRARIES}
-  ${CPPUNIT_LIBRARIES}
-  gnuradio-wifi_dsss
+target_include_directories(test-wifi_dsss PRIVATE ${CPPUNIT_INCLUDE_DIRS})
+
+target_link_libraries(test-wifi_dsss
+    PRIVATE
+        gnuradio-wifi_dsss
+        gnuradio::gnuradio-runtime
+        gnuradio::gnuradio-blocks
+        ${CPPUNIT_LIBRARIES}
 )
 
 GR_ADD_TEST(test_wifi_dsss test-wifi_dsss)

@@ -23,10 +23,10 @@ This is the GNU Radio WIFI_DSSS module. Place your Python package
 description here (python/__init__.py).
 '''
 
-# import swig generated symbols into the wifi_dsss namespace
+# import pybind11 generated symbols into the wifi_dsss namespace
 try:
 	# this might fail if the module is python-only
-	from wifi_dsss_swig import *
+	from .wifi_dsss_python import *
 except ImportError:
 	pass
 

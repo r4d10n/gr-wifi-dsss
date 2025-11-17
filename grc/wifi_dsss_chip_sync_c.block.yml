@@ -1,0 +1,33 @@
+id: wifi_dsss_chip_sync_c
+label: DSSS Packet Sink
+category: '[wifi_dsss]'
+
+parameters:
+-   id: preType
+    label: Preamble Type
+    dtype: bool
+    default: 'True'
+    options: ['True', 'False']
+    option_labels: [Long, Short]
+-   id: threshold
+    label: Threshold
+    dtype: float
+    default: 8.0
+
+inputs:
+-   domain: stream
+    dtype: complex
+    label: chip_in
+
+outputs:
+-   domain: message
+    id: psdu_out
+    label: psdu_out
+
+templates:
+    imports: import wifi_dsss
+    make: wifi_dsss.chip_sync_c(${preType}, ${threshold})
+    callbacks:
+    - set_preamble_type(${preType})
+
+file_format: 1

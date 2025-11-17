@@ -21,7 +21,7 @@
 # Include python install macros
 ########################################################################
 include(GrPython)
-if(NOT PYTHONINTERP_FOUND)
+if(NOT Python3_FOUND)
     return()
 endif()
 
@@ -35,9 +35,14 @@ GR_PYTHON_INSTALL(
 )
 
 ########################################################################
+# Add bindings subdirectory
+########################################################################
+add_subdirectory(bindings)
+
+########################################################################
 # Handle the unit tests
 ########################################################################
 include(GrTest)
 
 set(GR_TEST_TARGET_DEPS gnuradio-wifi_dsss)
-set(GR_TEST_PYTHON_DIRS ${CMAKE_BINARY_DIR}/swig)
+set(GR_TEST_PYTHON_DIRS ${CMAKE_BINARY_DIR}/python/bindings)
